@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biologia Interativa</title>
+<style>
+/* ===== Estilo Geral ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #333;
+}
+header {
+  background: #0077b6;
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  background: #0096c7;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+nav a {
+  padding: 15px 20px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  margin: 5px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+nav a:hover {
+  background: #00b4d8;
+  transform: translateY(-2px);
+}
+section {
+  display: none;
+  flex: 1;
+  padding: 25px;
+  max-width: 900px;
+  margin: 20px auto;
+  background: #ffffffaa;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+section.active {
+  display: block;
+}
+h2 {
+  color: #0077b6;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* ===== Bem-vindo ===== */
+.welcome-message {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  background: #e0f2f1;
+  padding: 15px 20px;
+  border-radius: 15px;
+  max-width: 80%;
+  margin: 20px auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  min-height: 80px;
+}
+
+/* ===== Chat ===== */
+.chat-container {
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  padding: 12px;
+  background: #f7f9fa;
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.message {
+  padding: 10px 15px;
+  margin: 6px 0;
+  border-radius: 20px;
+  max-width: 75%;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.user {
+  background: #0077b6;
+  color: white;
+  align-self: flex-end;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.bot {
+  background: #e0f2f1;
+  color: #333;
+  align-self: flex-start;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ===== FAQ Buttons ===== */
+.faq-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 15px;
+}
+.faq-buttons button {
+  background: #0077b6;
+  color: white;
+  border: none;
+  margin: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.faq-buttons button:hover {
+  background: #00b4d8;
+  transform: translateY(-2px);
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  background: #e6f2f8;
+  padding: 10px;
+  margin-top: auto;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width:600px){
+  nav{flex-direction: column;}
+  nav a{margin:5px 10px; text-align:center;}
+  .faq-buttons button{flex:1 1 100%;}
+  .welcome-message{max-width:95%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Biologia Interativa</h1>
+  <p>Explore temas de Evolução Marinha, Ecologia e Fósseis</p>
+</header>
+
+<nav>
+  <a href="#" onclick="mostrar('bemvindo')">Bem-vindo</a>
+  <a href="#" onclick="mostrar('evolucao')">Evolução Marinha</a>
+  <a href="#" onclick="mostrar('ecologia')">Ecologia</a>
+  <a href="#" onclick="mostrar('fosseis')">Fósseis</a>
+</nav>
+
+<!-- ===== Bem-vindo ===== -->
+<section id="bemvindo" class="active">
+  <h2>Bem-vindo ao nosso site!</h2>
+  <div class="welcome-message" id="mensagem"></div>
+</section>
+
+<!-- ===== Evolução Marinha ===== -->
+<section id="evolucao">
+  <h2>Evolução Marinha</h2>
+  <div class="chat-container" id="chat-evolucao"></div>
+  <div class="faq-buttons">
+    <button onclick="responder('evolucao','O que é Evolução Marinha?')">O que é Evolução Marinha?</button>
+    <button onclick="responder('evolucao','Quem foi Charles Darwin?')">Quem foi Charles Darwin?</button>
+    <button onclick="responder('evolucao','Como surgiu a vida nos oceanos?')">Como surgiu a vida nos oceanos?</button>
+    <button onclick="responder('evolucao','O que são adaptações marinhas?')">O que são adaptações marinhas?</button>
+    <button onclick="responder('evolucao','O que é seleção natural?')">O que é seleção natural?</button>
+    <button onclick="responder('evolucao','Como os peixes evoluíram?')">Como os peixes evoluíram?</button>
+    <button onclick="responder('evolucao','O que são fósseis marinhos?')">O que são fósseis marinhos?</button>
+    <button onclick="responder('evolucao','Como surgiram os moluscos?')">Como surgiram os moluscos?</button>
+    <button onclick="responder('evolucao','O que são vertebrados marinhos?')">O que são vertebrados marinhos?</button>
+    <button onclick="responder('evolucao','O que são invertebrados marinhos?')">O que são invertebrados marinhos?</button>
+  </div>
+</section>
+
+<!-- ===== Ecologia ===== -->
+<section id="ecologia">
+  <h2>Ecologia</h2>
+  <div class="chat-container" id="chat-ecologia"></div>
+  <div class="faq-buttons">
+    <button onclick="responder('ecologia','O que é um ecossistema?')">O que é um ecossistema?</button>
+    <button onclick="responder('ecologia','O que é a Ilha de Lixo?')">O que é a Ilha de Lixo?</button>
+    <button onclick="responder('ecologia','Qual a importância da biodiversidade?')">Qual a importância da biodiversidade?</button>
+    <button onclick="responder('ecologia','O que são ciclos da natureza?')">O que são ciclos da natureza?</button>
+    <button onclick="responder('ecologia','O que é poluição?')">O que é poluição?</button>
+    <button onclick="responder('ecologia','Como ocorre o desmatamento?')">Como ocorre o desmatamento?</button>
+    <button onclick="responder('ecologia','O que são biomas?')">O que são biomas?</button>
+    <button onclick="responder('ecologia','O que é efeito estufa?')">O que é efeito estufa?</button>
+    <button onclick="responder('ecologia','O que são espécies invasoras?')">O que são espécies invasoras?</button>
+    <button onclick="responder('ecologia','O que são recursos naturais?')">O que são recursos naturais?</button>
+  </div>
+</section>
+
+<!-- ===== Fósseis ===== -->
+<section id="fosseis">
+  <h2>Fósseis</h2>
+  <div class="chat-container" id="chat-fosseis"></div>
+  <div class="faq-buttons">
+    <button onclick="responder('fosseis','O que são fósseis?')">O que são fósseis?</button>
+    <button onclick="responder('fosseis','Para que servem os fósseis?')">Para que servem os fósseis?</button>
+    <button onclick="responder('fosseis','Como se formam os fósseis?')">Como se formam os fósseis?</button>
+    <button onclick="responder('fosseis','O que é paleontologia?')">O que é paleontologia?</button>
+    <button onclick="responder('fosseis','Como os fósseis ajudam na ciência?')">Como os fósseis ajudam na ciência?</button>
+    <button onclick="responder('fosseis','O que são fósseis de plantas?')">O que são fósseis de plantas?</button>
+    <button onclick="responder('fosseis','O que são fósseis de animais marinhos?')">O que são fósseis de animais marinhos?</button>
+    <button onclick="responder('fosseis','Como os fósseis preservam informações?')">Como os fósseis preservam informações?</button>
+    <button onclick="responder('fosseis','O que são fósseis de dinossauros?')">O que são fósseis de dinossauros?</button>
+    <button onclick="responder('fosseis','O que são fósseis de invertebrados?')">O que são fósseis de invertebrados?</button>
+  </div>
+</section>
+
+<footer>
+  Última Atualização: <span id="data"></span>
+</footer>
+
+<script>
+// ===== Troca de Seção =====
+function mostrar(secao){
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(secao).classList.add("active");
+}
+
+// ===== Data Atual =====
+const data = new Date();
+document.getElementById("data").textContent = data.toLocaleDateString("pt-BR");
+
+// ===== Mensagem de Boas-vindas =====
+const mensagemTexto = "Olá! Seja bem-vindo ao nosso site de Biologia Interativa. Aqui você pode explorar temas de Evolução Marinha, Ecologia e Fósseis clicando nos menus acima. Divirta-se aprendendo!";
+let i = 0;
+function escreverMensagem(){
+  const mensagemDiv = document.getElementById('mensagem');
+  if(i < mensagemTexto.length){
+    mensagemDiv.textContent += mensagemTexto[i];
+    i++;
+    setTimeout(escreverMensagem, 30);
+  }
+}
+escreverMensagem();
+
+// ===== Respostas das Perguntas =====
+const respostas = {
+"O que é Evolução Marinha?":"Evolução Marinha é o processo de transformação da vida nos oceanos ao longo de milhões de anos, incluindo mudanças de espécies e adaptações ao ambiente.",
+"Quem foi Charles Darwin?":"Charles Darwin foi um naturalista britânico que propôs a teoria da seleção natural, explicando como as espécies evoluem ao longo do tempo.",
+"Como surgiu a vida nos oceanos?":"A vida nos oceanos surgiu a partir de organismos unicelulares simples, há cerca de 3,5 bilhões de anos, evoluindo gradualmente para formas complexas.",
+"O que são adaptações marinhas?":"Adaptações marinhas são características que permitem aos seres vivos sobreviverem no ambiente oceânico, como respiração branquial nos peixes.",
+"O que é seleção natural?":"Seleção natural é o processo pelo qual os indivíduos mais adaptados sobrevivem e reproduzem, passando seus genes para a próxima geração.",
+"Como os peixes evoluíram?":"Os peixes evoluíram a partir de ancestrais aquáticos primitivos, desenvolvendo nadadeiras, escamas e brânquias para sobreviver no ambiente marinho.",
+"O que são fósseis marinhos?":"Fósseis marinhos são restos ou vestígios de organismos que viveram nos oceanos, preservando informações sobre a vida antiga.",
+"Como surgiram os moluscos?":"Moluscos surgiram há centenas de milhões de anos e incluem organismos como caracóis, lulas e ostras, adaptados a diferentes habitats aquáticos.",
+"O que são vertebrados marinhos?":"Vertebrados marinhos são animais com coluna vertebral que vivem nos oceanos, como peixes, golfinhos e tartarugas marinhas.",
+"O que são invertebrados marinhos?":"Invertebrados marinhos são animais sem coluna vertebral, como corais, águas-vivas e moluscos.",
+"O que é um ecossistema?":"Um ecossistema é a interação entre organismos vivos e o ambiente físico, formando um sistema equilibrado onde energia e nutrientes circulam.",
+"O que é a Ilha de Lixo?":"A Ilha de Lixo é uma área do oceano onde correntes marítimas concentram grandes quantidades de lixo flutuante, prejudicando a vida marinha.",
+"Qual a importância da biodiversidade?":"Biodiversidade é fundamental para manter o equilíbrio dos ecossistemas, garantindo serviços como ar limpo, água potável e alimentos.",
+"O que são ciclos da natureza?":"Ciclos da natureza são processos que reciclam elementos essenciais, como água, carbono e nitrogênio, garantindo a continuidade da vida.",
+"O que é poluição?":"Poluição é a introdução de substâncias ou energia prejudiciais ao meio ambiente, afetando organismos e ecossistemas.",
+"Como ocorre o desmatamento?":"O desmatamento ocorre quando florestas são destruídas para agricultura, pecuária ou urbanização, prejudicando a biodiversidade.",
+"O que são biomas?":"Biomas são grandes regiões com clima, vegetação e fauna característicos, como florestas, desertos e savanas.",
+"O que é efeito estufa?":"Efeito estufa é o aquecimento da atmosfera devido à retenção de calor por gases como CO2, influenciando o clima global.",
+"O que são espécies invasoras?":"Espécies invasoras são organismos introduzidos em um ambiente que se espalham rapidamente, prejudicando a flora e fauna local.",
+"O que são recursos naturais?":"Recursos naturais são materiais ou energia obtidos da natureza, como água, solo, minerais e florestas.",
+"O que são fósseis?":"Fósseis são restos ou vestígios de organismos antigos, preservados ao longo do tempo em rochas ou sedimentos.",
+"Para que servem os fósseis?":"Os fósseis ajudam a entender a história da vida, evolução das espécies e mudanças ambientais ao longo do tempo.",
+"Como se formam os fósseis?":"Fósseis se formam quando restos de organismos são enterrados em sedimentos e preservados por processos químicos e físicos.",
+"O que é paleontologia?":"Paleontologia é a ciência que estuda fósseis e a história da vida na Terra.",
+"Como os fósseis ajudam na ciência?":"Eles fornecem evidências sobre espécies extintas, evolução e mudanças climáticas ao longo da história do planeta.",
+"O que são fósseis de plantas?":"São restos ou impressões de plantas antigas, como folhas, sementes ou troncos fossilizados.",
+"O que são fósseis de animais marinhos?":"São restos de organismos aquáticos antigos, como conchas, corais e ossos de peixes.",
+"Como os fósseis preservam informações?":"Preservam detalhes de anatomia, dieta e ambiente de vida de organismos antigos.",
+"O que são fósseis de dinossauros?":"Restos fossilizados de dinossauros, fornecendo informações sobre espécies extintas e evolução.",
+"O que são fósseis de invertebrados?":"Fósseis de animais sem coluna vertebral, como moluscos e artrópodes, revelando ecossistemas antigos."
+};
+
+// ===== Função de Resposta =====
+function responder(secao, pergunta){
+  const chat = document.getElementById('chat-' + secao);
+
+  // Verifica se a pergunta já foi feita
+  const mensagens = Array.from(chat.getElementsByClassName('user'));
+  if(mensagens.some(m => m.textContent === pergunta)){
+    const aviso = document.createElement('div');
+    aviso.className = 'message aviso';
+    aviso.textContent = "Você já fez essa pergunta!";
+    aviso.style.background = '#ff4d4d';
+    aviso.style.color = 'white';
+    aviso.style.alignSelf = 'center';
+    chat.appendChild(aviso);
+    chat.scrollTop = chat.scrollHeight;
+    setTimeout(()=>aviso.remove(), 3000);
+    return;
+  }
+
+  // Adiciona pergunta
+  const userMsg = document.createElement('div');
+  userMsg.className = 'message user';
+  userMsg.textContent = pergunta;
+  chat.appendChild(userMsg);
+  chat.scrollTop = chat.scrollHeight;
+
+  // Adiciona resposta com efeito de digitação
+  const botMsg = document.createElement('div');
+  botMsg.className = 'message bot';
+  chat.appendChild(botMsg);
+  chat.scrollTop = chat.scrollHeight;
+
+  let resposta = respostas[pergunta] || "Desculpe, ainda não sei responder a isso.";
+  let i=0;
+  function digitar(){
+    if(i<resposta.length){
+      botMsg.textContent += resposta[i];
+      i++;
+      chat.scrollTop = chat.scrollHeight;
+      setTimeout(digitar,20);
+    }
+  }
+  digitar();
+}
+</script>
+
+</body>
+</html>
